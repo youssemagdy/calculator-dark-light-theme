@@ -1,17 +1,38 @@
-# calcolator
+# Flutter Calculator App
 
-A modern calculator app built with Flutter
+A clean, modular Flutter calculator app built with Light and Dark themes, Standard and Scientific modes, a custom expression parser, and a calculation history sheet.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Light & Dark Mode:** Instant theme switching with a calm sage-inspired color system.
+- **Standard & Scientific Modes:** Supports basic operations (`+`, `−`, `×`, `÷`, `%`, `±`) plus scientific keys (`sin`, `cos`, `tan`, `ln`, `log`, `√`, `x²`, `xʸ`, `π`, `e`, `!`, parentheses).
+- **Custom Math Engine:** Evaluates operator precedence, parentheses, factorials, and percentages cleanly.
+- **Calculation History:** Browse past results in a bottom sheet, tap any result to reuse it, or clear history with confirmation.
+- **Clean File Structure:** Separates theme tokens, domain logic/models, and UI widgets.
 
-A few resources to get you started if this is your first Flutter project:
+## Project Structure
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+├── main.dart
+├── core/
+│   └── theme/
+│       ├── app_palette.dart
+│       └── app_themes.dart
+└── features/
+    └── calculator/
+        ├── domain/
+        │   ├── entities/
+        │   │   └── history_record.dart
+        │   └── logic/
+        │       └── math_engine.dart
+        └── presentation/
+            ├── pages/
+            │   └── calculator_page.dart
+            └── widgets/
+                ├── calc_key_button.dart
+                ├── display_area.dart
+                ├── history_sheet.dart
+                ├── scientific_pad.dart
+                ├── standard_keypad.dart
+                └── top_bar.dart
